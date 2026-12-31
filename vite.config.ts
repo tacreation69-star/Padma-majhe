@@ -6,7 +6,11 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const base = process.env.VITE_BASE || '/';
+  const withBase = (p: string) => `${base.replace(/\/$/, '')}/${p.replace(/^\//, '')}`;
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -14,7 +18,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png'],
         manifest: {
-          id: '/',
+          id: base,
           name: 'সাতমাথা ৩ডি — ওপেন ওয়ার্ল্ড',
           short_name: 'সাতমাথা ৩ডি',
           description: 'বাংলাদেশের ব্যস্ত সাতমাথা শহর, করতোয়া নদী, সেতু, রিকশা, সিএনজি, হিনো বাস ও R15 বাইকের ওপেন ওয়ার্ল্ড থ্রিডি গেম।',
@@ -22,26 +26,26 @@ export default defineConfig(() => {
           background_color: '#0d131d',
           display: 'fullscreen',
           orientation: 'landscape',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           lang: 'bn',
           categories: ['games', 'entertainment'],
           prefer_related_applications: false,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: withBase('pwa-192x192.png'),
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: withBase('pwa-512x512.png'),
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: withBase('pwa-maskable-512x512.png'),
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -50,7 +54,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          navigateFallback: '/index.html',
+          navigateFallback: withBase('index.html'),
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           runtimeCaching: [
             {
